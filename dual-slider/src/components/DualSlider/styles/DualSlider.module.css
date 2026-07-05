@@ -1,0 +1,45 @@
+.wrapper {
+  width: 100%;
+  padding: 80px 24px;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.left {
+  display: flex;
+  flex-direction: column;
+}
+
+.right {
+  position: relative;
+}
+
+.bottom {
+  margin-top: 60px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@media (max-width:992px){
+
+.grid{
+
+grid-template-columns:1fr;
+
+gap:40px;
+
+}
+
+}
