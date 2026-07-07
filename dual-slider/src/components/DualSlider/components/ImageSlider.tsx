@@ -10,7 +10,7 @@ slides,
 }: ImageSliderProps) {
 
 return (
-  <Swiper spaceBetween={30} slidesPerView={1} loop>
+  <Swiper spaceBetween={30} slidesPerView={1} >
   {slides.map((slide) => (
     <SwiperSlide key={slide.id}>
       <div className={styles.wrapper}>
