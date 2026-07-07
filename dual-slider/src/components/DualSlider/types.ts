@@ -12,7 +12,7 @@ export interface TextSliderProps {
 }
 
 export interface ImageSliderProps {
-  slide: Slide;
+  slides: Slide[];
 }
 
 export interface CounterProps {
