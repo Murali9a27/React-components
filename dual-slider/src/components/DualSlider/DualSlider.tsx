@@ -29,14 +29,11 @@ export default function DualSlider() {
           </div>
 
           <div className={`${styles.right} relative h-[500px] w-full`}>
-<<<<<<< HEAD
-            <ImageSlider slides={slides} />
-=======
+
             <ImageSlider
               slides={slides}
               onSlideChange={handleSlideChange}
             />
->>>>>>> 42a2448 (feat: synchronize text and image sliders)
           </div>
         </div>
 

@@ -13,10 +13,7 @@ export interface TextSliderProps {
 
 export interface ImageSliderProps {
   slides: Slide[];
-<<<<<<< HEAD
-=======
   onSlideChange: (index: number) => void;
->>>>>>> 42a2448 (feat: synchronize text and image sliders)
 }
 
 export interface CounterProps {
