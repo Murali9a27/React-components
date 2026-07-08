@@ -1,5 +1,7 @@
 "use client";
 
+import { useState } from "react";
+
 import { slides } from "@/data/slides";
 import styles from "./styles/DualSlider.module.css";
 
@@ -8,11 +10,16 @@ import ImageSlider from "./components/ImageSlider";
 import Navigation from "./components/Navigation";
 import Counter from "./components/Counter";
 import ProgressBar from "./components/ProgressBar";
-import { useState } from "react";
 
 export default function DualSlider() {
   const [activeSlide, setActiveSlide] = useState(0);
+
   const currentSlide = slides[activeSlide];
+
+  const handleSlideChange = (index: number) => {
+    setActiveSlide(index);
+  };
+
   return (
     <section className={styles.wrapper}>
       <div className={styles.container}>
@@ -22,14 +29,24 @@ export default function DualSlider() {
           </div>
 
           <div className={`${styles.right} relative h-[500px] w-full`}>
+<<<<<<< HEAD
             <ImageSlider slides={slides} />
+=======
+            <ImageSlider
+              slides={slides}
+              onSlideChange={handleSlideChange}
+            />
+>>>>>>> 42a2448 (feat: synchronize text and image sliders)
           </div>
         </div>
 
         <div className={styles.bottom}>
           <ProgressBar />
 
-          <Counter current={activeSlide + 1} total={slides.length} />
+          <Counter
+            current={activeSlide + 1}
+            total={slides.length}
+          />
 
           <Navigation />
         </div>

@@ -2,9 +2,9 @@ export interface Slide {
   id: number;
   title: string;
   description: string;
+  image: string;
   buttonText: string;
   buttonLink: string;
-  image: string;
 }
 
 export interface TextSliderProps {
@@ -13,6 +13,10 @@ export interface TextSliderProps {
 
 export interface ImageSliderProps {
   slides: Slide[];
+<<<<<<< HEAD
+=======
+  onSlideChange: (index: number) => void;
+>>>>>>> 42a2448 (feat: synchronize text and image sliders)
 }
 
 export interface CounterProps {
