@@ -7,6 +7,7 @@ import { ImageSliderProps } from "../types";
 export default function ImageSlider({
   slides,
   onSlideChange,
+  swiperRef,
 }: ImageSliderProps) {
   return (
     <Swiper
@@ -14,6 +15,9 @@ export default function ImageSlider({
       slidesPerView={1}
       loop
       onSlideChange={(swiper) => onSlideChange(swiper.realIndex)}
+      onSwiper={(swiper) => {
+        swiperRef.current = swiper;
+      }}
     >
       {slides.map((slide) => (
         <SwiperSlide key={slide.id}>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 
 import { slides } from "@/data/slides";
 import styles from "./styles/DualSlider.module.css";
@@ -10,14 +10,23 @@ import ImageSlider from "./components/ImageSlider";
 import Navigation from "./components/Navigation";
 import Counter from "./components/Counter";
 import ProgressBar from "./components/ProgressBar";
+import type { Swiper as SwiperType } from "swiper";
 
 export default function DualSlider() {
   const [activeSlide, setActiveSlide] = useState(0);
-
+  const swiperRef = useRef<SwiperType | null>(null);
   const currentSlide = slides[activeSlide];
 
   const handleSlideChange = (index: number) => {
     setActiveSlide(index);
+  };
+
+  const handlePrev = () => {
+    swiperRef.current?.slidePrev();
+  };
+
+  const handleNext = () => {
+    swiperRef.current?.slideNext();
   };
 
   return (
@@ -29,10 +38,10 @@ export default function DualSlider() {
           </div>
 
           <div className={`${styles.right} relative h-[500px] w-full`}>
-
             <ImageSlider
               slides={slides}
               onSlideChange={handleSlideChange}
+              swiperRef={swiperRef}
             />
           </div>
         </div>
@@ -40,12 +49,9 @@ export default function DualSlider() {
         <div className={styles.bottom}>
           <ProgressBar />
 
-          <Counter
-            current={activeSlide + 1}
-            total={slides.length}
-          />
+          <Counter current={activeSlide + 1} total={slides.length} />
 
-          <Navigation />
+          <Navigation onPrev={handlePrev} onNext={handleNext} />
         </div>
       </div>
     </section>

@@ -1,11 +1,27 @@
 // Prev/Next buttons
 
-import React from 'react'
+import { NavigationProps } from "../types";
+import styles from "../styles/Navigation.module.css";
 
-function Navigation() {
+export default function Navigation({
+  onPrev,
+  onNext,
+}: NavigationProps) {
   return (
-    <div>Navigation</div>
-  )
-}
+    <div className={styles.wrapper}>
+      <button
+        className={styles.button}
+        onClick={onPrev}
+      >
+        Previous
+      </button>
 
-export default Navigation
+      <button
+        className={styles.button}
+        onClick={onNext}
+      >
+        Next
+      </button>
+    </div>
+  );
+}

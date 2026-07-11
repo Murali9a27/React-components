@@ -11,6 +11,12 @@ max-width:1400px;
 margin:auto;
 
 }
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+}
 
 .bottom{
 
@@ -25,7 +31,13 @@ align-items:center;
 gap:48px;
 
 }
+.left {
+  min-width: 0;
+}
 
+.right {
+  min-width: 0;
+}
 @media(max-width:992px){
 
 .bottom{

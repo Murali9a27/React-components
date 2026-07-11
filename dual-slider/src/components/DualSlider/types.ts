@@ -1,3 +1,5 @@
+import type { RefObject } from "react";
+import type { Swiper as SwiperType } from "swiper";
 export interface Slide {
   id: number;
   title: string;
@@ -14,9 +16,15 @@ export interface TextSliderProps {
 export interface ImageSliderProps {
   slides: Slide[];
   onSlideChange: (index: number) => void;
+  swiperRef: RefObject<SwiperType | null>;
 }
 
 export interface CounterProps {
   current: number;
   total: number;
+}
+
+export interface NavigationProps {
+  onPrev: () => void;
+  onNext: () => void;
 }
