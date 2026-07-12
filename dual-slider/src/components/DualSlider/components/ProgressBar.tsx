@@ -1,10 +1,21 @@
 // Progress indicator
-import React from 'react'
+import { ProgressBarProps } from "../types";
+import styles from "../styles/ProgressBar.module.css";
 
-function ProgressBar() {
+export default function ProgressBar({
+  current,
+  total,
+}: ProgressBarProps) {
+  const percentage = ((current + 1) / total) * 100;
+
   return (
-    <div>ProgressBar</div>
-  )
+    <div className={styles.wrapper}>
+      <div
+        className={styles.fill}
+        style={{
+          width: `${percentage}%`,
+        }}
+      />
+    </div>
+  );
 }
-
-export default ProgressBar

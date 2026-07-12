@@ -47,7 +47,7 @@ export default function DualSlider() {
         </div>
 
         <div className={styles.bottom}>
-          <ProgressBar />
+          <ProgressBar current={activeSlide} total={slides.length}/>
 
           <Counter current={activeSlide + 1} total={slides.length} />
 

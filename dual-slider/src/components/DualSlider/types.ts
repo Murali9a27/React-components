@@ -24,6 +24,11 @@ export interface CounterProps {
   total: number;
 }
 
+export interface ProgressBarProps {
+  current: number;
+  total: number;
+}
+
 export interface NavigationProps {
   onPrev: () => void;
   onNext: () => void;
