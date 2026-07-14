@@ -6,15 +6,42 @@ import { TextSliderProps } from "../types";
 
 export default function TextSlider({ slide }: TextSliderProps) {
   const contentRef = useRef<HTMLDivElement | null>(null);
+  const titleRef = useRef<HTMLHeadingElement | null>(null);
+  const descriptionRef = useRef<HTMLParagraphElement | null>(null);
+  const buttonRef = useRef<HTMLAnchorElement | null>(null);
+
   useGSAP(
     () => {
-      gsap.from(".animate-item", {
+      const tl = gsap.timeline();
+
+      tl.addLabel("contentStart");
+      
+      tl.from(titleRef.current, {
         opacity: 0,
         y: 40,
         duration: 0.8,
-        stagger: 0.15,
         ease: "power2.out",
-      });
+      }, "contentStart")
+        .from(
+          descriptionRef.current,
+          {
+            opacity: 0,
+            y: 40,
+            duration: 0.8,
+            ease: "power2.out",
+          },
+          "contentStart+=0.5",
+        )
+        .from(
+          buttonRef.current,
+          {
+            opacity: 0,
+            y: 40,
+            duration: 0.8,
+            ease: "power2.out",
+          },
+          "contentStart+=1",
+        );
     },
     {
       scope: contentRef,
@@ -22,16 +49,22 @@ export default function TextSlider({ slide }: TextSliderProps) {
     },
   );
   return (
-    <div ref={contentRef} className={`${styles.wrapper} animate-item`}>
+    <div ref={contentRef} className={styles.wrapper}>
       <span className={styles.label}>Featured Case Study</span>
 
-      <h1 className={`${styles.title} animate-item`}>{slide.title}</h1>
+      <h1 ref={titleRef} className={styles.title}>
+        {slide.title}
+      </h1>
 
-      <p className={`${styles.description} animate-item`}>
+      <p ref={descriptionRef} className={styles.description}>
         {slide.description}
       </p>
 
-      <a href={slide.buttonLink} className={`${styles.button} animate-item`}>
+      <a
+        ref={buttonRef}
+        href={slide.buttonLink}
+        className={`${styles.button} animate-item`}
+      >
         {slide.buttonText}
       </a>
     </div>
