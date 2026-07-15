@@ -60,7 +60,6 @@ export default function ImageSlider({
       onSwiper={(swiper) => {
         swiperRef.current = swiper;
 
-        // Animate first slide
         requestAnimationFrame(() => animateSlide(swiper));
       }}
       onSlideChange={(swiper) => {
